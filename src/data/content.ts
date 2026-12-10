@@ -26,7 +26,7 @@ export const site = {
   location: 'Chicago, IL',
   email: 'bhavanadurgam.work@gmail.com',
   tagline: 'Biomedical engineer turned product manager, with product marketing experience, who builds things people *actually* love.',
-  meta: "Chicago, IL · Northwestern MEM (Technical MBA Equivalent) · Open to PM, PMM & GTM roles",
+  meta: "Chicago, IL · Northwestern University · Master of Engineering Management · Open to PM, PMM & GTM roles",
   description:
     "Biomedical engineer turned product manager in Chicago with product marketing and go-to-market experience. Northwestern Master of Engineering Management (Technical MBA Equivalent). Open to PM, PMM and GTM roles.",
   socials: {
@@ -38,7 +38,7 @@ export const site = {
 
 // Homepage "Hello, I'm Bhavana!" card. TODO(Bhavana): edit these two paragraphs in your own words.
 export const about = [
-  "Biomedical engineer turned product manager in Chicago. I figure out what people need, build it with engineers, and take it to market. I took a skincare product from concept to $100K in its first year and worked on an AI voice assistant used by 250 dental clinics. Master of Engineering Management (Technical MBA Equivalent) from Northwestern University.",
+  "A biomedical engineer turned product manager, building tech solutions with a crown on (yes, really!). Hi, I'm so glad you're here. I'm endlessly curious about people: what they need, what bugs them, and what would make their day a little brighter. Then I roll up my sleeves and build it with amazing teams. But there's so much more to me than work. I've been Miss India, a creator, and an advocate for education and menstrual health, and I'm always chasing the next adventure. So go ahead, poke around the different sections and get to know the real me. I promise it's a fun ride!",
 ];
 
 export const folders: Folder[] = [
