@@ -38,7 +38,7 @@ export const site = {
 
 // Homepage "Hello, I'm Bhavana!" card. TODO(Bhavana): edit these two paragraphs in your own words.
 export const about = [
-  "A biomedical engineer turned product manager, building tech solutions with a crown on (yes, really!). Hi, I'm so glad you're here. I'm endlessly curious about people: what they need, what bugs them, and what would make their day a little brighter. Then I roll up my sleeves and build it with amazing teams. But there's so much more to me than work. I've been Miss India, a creator, and an advocate for education and menstrual health, and I'm always chasing the next adventure. So go ahead, poke around the different sections and get to know the real me. I promise it's a fun ride!",
+  "A biomedical engineer turned product manager, building tech solutions with a crown on (yes, really!). I'm endlessly curious about people and love building what makes their day brighter. Beyond work, I'm a creator and an advocate for education and menstrual health, a passion that took me all the way to the Miss India stage. Poke around and get to know the real me!",
 ];
 
 export const folders: Folder[] = [
