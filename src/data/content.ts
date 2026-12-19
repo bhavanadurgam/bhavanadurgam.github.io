@@ -44,7 +44,7 @@ export const about = [
 export const folders: Folder[] = [
   { id: 'work', no: '01', label: 'Work', title: 'Work Experience', href: '/work/', color: '--plum', ink: '--sheet', peek: 'Salmalita · PatientXpress · Capgemini · Raman Research', teaser: '$100K launch, year one', tabX: 4 },
   { id: 'education', no: '02', label: 'Education', title: 'Education', href: '/education/', color: '--rose', ink: '--ink', peek: 'Northwestern MEM (Technical MBA Equivalent) · BMS College of Engineering', teaser: 'Biomedical engineer → technical MBA', tabX: 22 },
-  { id: 'projects', no: '03', label: 'Projects', title: 'Projects', href: '/projects/', color: '--lime', ink: '--ink', peek: 'Launches, AI automations, research, this very site', teaser: 'Problem → approach → outcome', tabX: 40 },
+  { id: 'projects', no: '03', label: 'Projects', title: 'Projects', href: '/projects/', color: '--lime', ink: '--ink', peek: 'Little Letters · this very site', teaser: 'Problem → approach → outcome', tabX: 40 },
   { id: 'accomplishments', no: '04', label: 'Accomplishments', title: 'Accomplishments', href: '/accomplishments/', color: '--plum-deep', ink: '--sheet', peek: 'Miss India Karnataka 2018 · model & actor · 125K creator', teaser: 'Crowns, cameras & content', tabX: 58 },
   { id: 'hobbies', no: '05', label: 'Hobbies', title: 'Hobbies', href: '/hobbies/', color: '--rose', ink: '--ink', peek: 'Reading · painting · music · content', teaser: 'The fun folder', tabX: 74 },
   { id: 'contact', no: '06', label: 'Contact', title: 'Contact', href: '/contact/', color: '--lime', ink: '--ink', peek: 'LinkedIn · Instagram · email', teaser: "Let's talk", tabX: 6 },
@@ -218,83 +218,45 @@ export interface Project {
   problem: string;
   approach: string;
   outcome?: string;
+  problemLabel?: string;   // defaults to "Problem"
   approachLabel?: string;  // defaults to "What I did"
   outcomeLabel?: string;   // defaults to "Outcome"
   status?: string;         // small chip next to the title, e.g. "In discovery"
   link?: { label: string; href: string };
+  // Optional extras, shown when the card is open
+  image?: { src: string; alt: string };  // src/assets/projects/<src>.webp, plus <src>-thumb.webp (square) for the thumbnail
+  about?: string;
+  role?: string;
+  year?: string;
+  decisions?: { title: string; text: string }[];
+  builtWith?: string;
 }
 
 export const projects: Project[] = [
   {
-    slug: 'skin-perfecting-formula',
-    title: 'Launching Skin Perfecting Formula',
-    summary: 'Salmalita Cosmetics · from concept to $100K+ in year one',
-    tags: ['0 → 1', 'GTM', 'Positioning'],
-    icon: '✦',
-    color: '--plum',
-    problem: 'A new skincare-powered makeup product needed a market and a launch.',
-    approach: 'Defined positioning and messaging, ran the go-to-market, built a 200-partner creator and affiliate program and ran influencer events; then repositioned for mature skin after field research and opened a med spa and dermatology channel (~10 accounts).',
-    outcome: '$100K+ first-year revenue, 2,000 units, 100 sales in the first 4 weeks, Oscar-featured celebrity placements.',
-  },
-  {
-    slug: 'claude-automations',
-    title: 'Claude-powered marketing automations',
-    summary: 'Salmalita Cosmetics · in progress',
-    tags: ['AI', 'Automation', 'Growth'],
-    icon: '⚙',
-    color: '--plum-deep',
-    status: 'Results coming soon',
-    problem: 'A 4-person team can’t hand-make a weekly newsletter, daily stories and trend research.',
-    approach: 'Building automations with Claude for the weekly newsletter (Zoho), social stories and content, aimed at reach, clicks, website traffic and sales.',
-    outcomeLabel: 'Outcome so far',
-    outcome: 'Engagement from 1% to 4% and audience 3x in 3 months.',
-  },
-  {
-    slug: 'ai-voice-assistant',
-    title: 'Fixing the pitch and call flows for an AI voice assistant',
-    summary: 'PatientXpress · used by 250 dental clinics',
-    tags: ['AI product', 'Healthcare', 'Discovery'],
-    icon: '☏',
-    color: '--plum',
-    problem: 'Dental clinics were confused about what the AI receptionist did.',
-    approach: 'Sat in on demos, spoke with 10–15 clinics a day, rewrote the pitch and messaging, and redesigned call flows, prompts and FAQ handling.',
-    outcome: '30% less customer confusion; 1–2 new clinics onboarded a week.',
-  },
-  {
-    slug: 'goldendays',
-    title: 'GoldenDays',
-    summary: 'A wellness platform for adults 55+ and caregivers · Northwestern product management course, team of 7',
-    tags: ['Discovery', 'PRD', 'Market sizing'],
-    icon: '❀',
-    color: '--plum-deep',
-    problem: 'Older adults and their caregivers juggle health tracking, schedules and social life across many apps.',
-    approachLabel: 'What we did',
-    approach: '100+ customer interviews, 4 personas, a competitor feature matrix, an MRD with a go/no-go call, a PRD with roadmap and success metrics, market sizing (TAM 162M people) and subscription pricing ($10/$15 a month).',
-    outcome: 'A clickable prototype and landing page.',
-    link: { label: 'See the prototype ↗', href: 'https://golden-days.lovable.app/' },
-  },
-  {
-    slug: 'brain-computer-interface',
-    title: 'Brain-computer interface',
-    summary: 'B.E. thesis at Raman Research Institute',
-    tags: ['Healthcare tech', 'Research', 'ML'],
-    icon: '◎',
-    color: '--plum',
-    problem: 'Help paralyzed patients control a robotic arm by imagining a movement.',
-    approach: 'Designed an 8-electrode EEG protocol, collected 150 trials from 3 subjects, and compared 5 feature methods and 4 classifiers in MATLAB and Python.',
-    outcome: 'Up to 83% accuracy telling left- from right-hand intent.',
-  },
-  {
-    slug: 'collab-tracker',
-    title: 'Influencer collaboration tracker',
-    summary: 'One place for creators to manage collaborations and payments',
-    tags: ['0 → 1', 'Creator economy'],
+    slug: 'little-letters',
+    title: 'Little Letters',
+    summary: 'Handwritten-style letters for people you can’t hand one to, delivered by a duck named Quackie.',
+    tags: ['Product Management', 'Vibe Coding', 'UI/UX', 'Claude Code'],
     icon: '✉',
     color: '--plum-deep',
-    status: 'In discovery',
-    problem: 'Influencers track collaborations and payments across DMs, emails and spreadsheets.',
-    approachLabel: 'What I’m doing',
-    approach: 'Research and early design for one place (website + app) to manage collaborations and payments.',
+    image: { src: 'little-letters', alt: 'Quackie the duck in pink heart-shaped glasses peeking out of a pink envelope.' },
+    about: 'A holiday side project for sending letters to people far away. Write a note, pick a paper, add a polaroid photo or a hidden wish, and share a link. No logins, no app.',
+    role: 'Product Manager, designer and builder (solo project, vibe coded with Claude Code)',
+    year: '2026',
+    problemLabel: 'Why',
+    problem: 'I love giving handwritten letters and cards, but my favourite people now live around the world, and a “happy holidays” text isn’t the same.',
+    approachLabel: 'What it does',
+    approach: 'The recipient gets an animated envelope and a letter that unfolds like real paper. Wishes are hidden in a cupcake and revealed by lighting its candle. Letters can be downloaded as an image.',
+    outcomeLabel: 'What I learned',
+    outcome: 'Photos first made the links too long and unreliable to share, so I moved to short links with encrypted storage.',
+    decisions: [
+      { title: 'No friction', text: 'No sign-up and no app to install.' },
+      { title: 'Delight as a core feature', text: 'The “No” button runs away when you’re asked to open your letter.' },
+      { title: 'Privacy', text: 'Letters are encrypted on the sender’s device, can only be opened with the link, and are deleted after 90 days.' },
+    ],
+    builtWith: 'HTML, CSS, JavaScript, Netlify Functions and Netlify Blobs',
+    link: { label: 'Send a letter', href: 'https://duck-letters.netlify.app' },
   },
   {
     slug: 'this-portfolio',
